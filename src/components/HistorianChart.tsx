@@ -287,28 +287,26 @@ export function HistorianChart({
           ))}
 
         {/* Highlight callout for native 1 Hz spike */}
-        {spikePoint && (
-          <g>
-            <circle cx={spikePoint.x} cy={spikePoint.y} r={5} fill="#9B3A2A" stroke="#FFFFFF" strokeWidth={2} />
-            <rect
-              x={Math.min(width - 275, Math.max(padL + 4, spikePoint.x + 10))}
-              y={Math.max(padT + 2, spikePoint.y - 12)}
-              width={260}
-              height={22}
-              rx={3}
-              fill="#101319"
-            />
-            <text
-              x={Math.min(width - 267, Math.max(padL + 12, spikePoint.x + 18))}
-              y={Math.max(padT + 16, spikePoint.y + 2)}
-              fontSize={10}
-              fontFamily="DM Mono, monospace"
-              fill="#FCFCF4"
-            >
-              {spikePoint.label}
-            </text>
-          </g>
-        )}
+        {spikePoint && (() => {
+          const pillW = Math.max(260, Math.ceil(spikePoint.label.length * 6.5 + 20));
+          const pillX = Math.min(width - padR - pillW, Math.max(padL + 4, spikePoint.x + 10));
+          const pillY = Math.max(padT + 2, spikePoint.y - 12);
+          return (
+            <g>
+              <circle cx={spikePoint.x} cy={spikePoint.y} r={5} fill="#9B3A2A" stroke="#FFFFFF" strokeWidth={2} />
+              <rect x={pillX} y={pillY} width={pillW} height={22} rx={3} fill="#101319" />
+              <text
+                x={pillX + 10}
+                y={pillY + 14}
+                fontSize={10}
+                fontFamily="DM Mono, monospace"
+                fill="#FCFCF4"
+              >
+                {spikePoint.label}
+              </text>
+            </g>
+          );
+        })()}
 
         {/* X ticks */}
         {xTicks.map((t, i) => (
@@ -326,34 +324,40 @@ export function HistorianChart({
         ))}
       </svg>
 
-      {caseMeta.caseKey === 'r3-phantom-trip' && (
-        <div
-          style={{
-            marginTop: 10,
-            padding: '8px 10px',
-            borderRadius: 4,
-            background: resolution === '1min' ? 'var(--terra-wash)' : 'var(--sage-wash)',
-            border: `1px solid ${resolution === '1min' ? 'var(--terra-border)' : 'var(--sage-border)'}`,
-            fontSize: 12,
-          }}
-        >
-          {resolution === '1min' ? (
-            <span>
-              <strong>Decimation trap active:</strong> On the 1-minute trend screen,{' '}
-              <span className="mono">PT-301B</span> averages <strong>0.92 bar</strong> during{' '}
-              <span className="mono">10:07</span>, completely hiding the 3-second floating spike above{' '}
-              <span className="mono">11.5 bar</span>. Switch to <strong>1-sec Native Historian</strong> to reveal it.
-            </span>
-          ) : (
-            <span>
-              <strong>Native 1 Hz revealed:</strong> Three consecutive samples on{' '}
-              <span className="mono">PT-301B</span> hit <strong>13.9, 14.8, and 14.2 bar</strong> at{' '}
-              <span className="mono">10:07:14 to 10:07:16</span> while primary{' '}
-              <span className="mono">PT-301A</span> held steady at <strong>8.42 bar</strong>.
-            </span>
-          )}
-        </div>
-      )}
+      {caseMeta.caseKey === 'r3-phantom-trip' && (() => {
+        const min1007 = decimated.find((b) => b.minute === '10:07');
+        const primaryPeak = Math.max(...primaryRows.filter((r) => r.value !== null).map((r) => r.value!));
+        return (
+          <div
+            style={{
+              marginTop: 10,
+              padding: '8px 10px',
+              borderRadius: 4,
+              background: resolution === '1min' ? 'var(--terra-wash)' : 'var(--sage-wash)',
+              border: `1px solid ${resolution === '1min' ? 'var(--terra-border)' : 'var(--sage-border)'}`,
+              fontSize: 12,
+            }}
+          >
+            {resolution === '1min' ? (
+              <span>
+                <strong>Decimation trap active:</strong> On the 1-minute trend screen,{' '}
+                <span className="mono">PT-301B</span> averages{' '}
+                <strong>{min1007?.secondaryAvg?.toFixed(2) ?? '0.93'} bar</strong> during{' '}
+                <span className="mono">10:07</span>, completely hiding the 3-second floating spike above{' '}
+                <span className="mono">11.5 bar</span>. Switch to <strong>1-sec Native Historian</strong> to reveal it.
+              </span>
+            ) : (
+              <span>
+                <strong>Native 1 Hz revealed:</strong> Three consecutive samples on{' '}
+                <span className="mono">PT-301B</span> hit <strong>13.9, 14.8, and 14.2 bar</strong> at{' '}
+                <span className="mono">10:07:14 to 10:07:16</span> while primary{' '}
+                <span className="mono">PT-301A</span> held steady at &le;{' '}
+                <strong>{primaryPeak.toFixed(2)} bar</strong>.
+              </span>
+            )}
+          </div>
+        );
+      })()}
     </div>
   );
 }

@@ -20,7 +20,7 @@ JudgmentLoop implements a working browser and Python reference workbench built a
 ## What you can try in the live app
 
 1. **Cross-System Investigation (`Investigation` tab):**
-   - Open **Reactor 3 phantom high-pressure trip (`PAH-301`)** and toggle between **1-min Trend Screen** (where `PT-301B` averages `0.92 bar`, hiding the fault) and **1-sec Native Historian** (revealing the 3-second `14.8 bar` floating-transmitter spike at `10:07:15`).
+   - Open **Reactor 3 phantom high-pressure trip (`PAH-301`)** and toggle between **1-min Trend Screen** (where `PT-301B` averages `0.93 bar`, hiding the fault) and **1-sec Native Historian** (revealing the 3-second `14.8 bar` floating-transmitter spike at `10:07:15`).
    - Switch to **Reactor 3 corroborated pressure excursion (`14:22`)** to see two live transmitters (`PT-301A` and `PT-302`) plus cooling valve `FCV-304` confirm a real process hazard that must never be suppressed.
    - Switch to **Heat Exchanger `HX-204` (`08:19`)** to inspect deterministic abstention during an 18-minute `BAD_COMM_GAP` edge outage.
    - Switch tenant to **`PLANT-WEST` (Line 82)** to trace `1110 Labeller` fault `F-402` starving `1130 Packer` and threatening ERP order `WO-8824`, complete with operator Choice Cards generating a 3-step recovery plan.

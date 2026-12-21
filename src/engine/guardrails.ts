@@ -115,9 +115,10 @@ export function evaluateSqlGuard(
     };
   }
 
-  // Reject stacked statements (any semicolon with trailing non-whitespace tokens)
+  // Reject stacked statements outside string literals
   const withoutTrailingSemi = cleaned.replace(/;\s*$/, '');
-  if (withoutTrailingSemi.includes(';')) {
+  const withoutStrings = withoutTrailingSemi.replace(/'(?:''|[^'])*'/g, "''");
+  if (withoutStrings.includes(';')) {
     return {
       allowed: false,
       condition: 1,
@@ -140,7 +141,6 @@ export function evaluateSqlGuard(
   }
 
   // Scan uppercase tokens outside single-quoted string literals for write/admin keywords
-  const withoutStrings = withoutTrailingSemi.replace(/'(?:''|[^'])*'/g, "''");
   for (const kw of WRITE_SQL_KEYWORDS) {
     const pattern = new RegExp(`\\b${kw}\\b`, 'i');
     if (pattern.test(withoutStrings)) {

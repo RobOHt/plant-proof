@@ -866,7 +866,7 @@ FROM historian_native
 WHERE case_key = 'r3-phantom-trip' AND tag_id IN ('PT-301A', 'PT-301B')
 GROUP BY tag_id, minute_bucket
 ORDER BY tag_id, minute_bucket;`,
-      note: 'Shows why 10:07 averages 0.92 bar on PT-301B while native 1 Hz peaks at 14.80 bar above the 11.50 bar trip point.',
+      note: 'Shows why 10:07 averages 0.93 bar on PT-301B while native 1 Hz peaks at 14.80 bar above the 11.50 bar trip point.',
     },
     {
       id: 'plc-vs-pid-drift',
