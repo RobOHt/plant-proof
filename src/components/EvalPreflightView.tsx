@@ -45,7 +45,7 @@ export function EvalPreflightView({ evalReport, onRerunEval }: EvalPreflightView
       {/* Top Eval Summary */}
       <div className="grid-4">
         <div className="metric-tile">
-          <div className="metric-label">JudgmentLoop Grounded</div>
+          <div className="metric-label">PlantProof Grounded</div>
           <div className="metric-value" style={{ color: 'var(--sage-strong)' }} data-testid="eval-grounded-score">
             {evalReport.groundedPassed}/{evalReport.total}
             <span className="metric-unit">({evalReport.groundedRate}%)</span>
@@ -148,7 +148,7 @@ export function EvalPreflightView({ evalReport, onRerunEval }: EvalPreflightView
                 <th>Site</th>
                 <th>Verification Case</th>
                 <th>Naive Baseline</th>
-                <th>JudgmentLoop Grounded</th>
+                <th>PlantProof Grounded</th>
               </tr>
             </thead>
             <tbody>

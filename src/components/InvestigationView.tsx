@@ -143,7 +143,7 @@ export function InvestigationView({
                   onClick={() => setAgentMode('GROUNDED')}
                   data-testid="mode-grounded"
                 >
-                  JudgmentLoop Grounded
+                  PlantProof Grounded
                 </button>
                 <button
                   type="button"

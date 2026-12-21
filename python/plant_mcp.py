@@ -1,4 +1,4 @@
-"""Runnable JSON-RPC 2.0 stdio MCP server for Judgment Loop (zero dependencies).
+"""Runnable JSON-RPC 2.0 stdio MCP server for PlantProof (zero dependencies).
 
 Exposes 6 strictly read-only industrial investigation tools scoped to a single
 plant tenant (PLANT-NORTH or PLANT-WEST), enforcing:
@@ -32,7 +32,7 @@ from plant_twin import (
 )
 
 SERVER_INFO: Dict[str, str] = {
-    "name": "judgment-loop-plant-mcp",
+    "name": "plant-proof-mcp",
     "version": "1.0.0",
 }
 
@@ -414,7 +414,7 @@ class PlantMcpServer:
 def _build_arg_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="plant_mcp.py",
-        description="Judgment Loop strictly read-only JSON-RPC 2.0 stdio MCP server.",
+        description="PlantProof strictly read-only JSON-RPC 2.0 stdio MCP server.",
     )
     parser.add_argument(
         "--site",

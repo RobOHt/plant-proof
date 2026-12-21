@@ -1,4 +1,4 @@
-"""Standalone Python 3 standard-library reference twin for Judgment Loop.
+"""Standalone Python 3 standard-library reference twin for PlantProof.
 
 Mirrors the TypeScript synthetic plant digital twin (PLANT-NORTH and PLANT-WEST)
 with physically isolated in-memory SQLite databases, 6 normalized tables,
@@ -3200,7 +3200,7 @@ class PlantTwin:
 def _build_arg_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="plant_twin.py",
-        description="Judgment Loop standalone read-only plant digital twin CLI.",
+        description="PlantProof standalone read-only plant digital twin CLI.",
     )
     parser.add_argument(
         "--site",

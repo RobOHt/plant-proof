@@ -1,16 +1,16 @@
-# JudgmentLoop
+# PlantProof
 
 Read-only cross-system industrial investigation, standing alarm rationalization, historian shift handover, and per-site verification workbench built around the four trust conditions for industrial AI.
 
-**Live demo:** <https://roboht.github.io/judgment-loop/>
+**Live demo:** <https://roboht.github.io/plant-proof/>
 
-![JudgmentLoop cross-system investigation workbench](docs/uat/01-investigation-native.png)
+![PlantProof cross-system investigation workbench](docs/uat/01-investigation-native.png)
 
 ## Why this exists
 
 Industrial investigations stall because the evidence lives across disconnected plant systems that no single screen joins together: native-rate historian telemetry, configured PLC/DCS interlock logic, P&ID and SOP documentation, Management of Change (MoC) turnaround records, alarm journals, and ERP/MES production schedules. Control-room trend screens average raw signals into 1-minute buckets, which hides brief floating-channel spikes, while static rationalization spreadsheets go stale after the next controller download.
 
-JudgmentLoop implements a working browser and Python reference workbench built around four operational safety conditions:
+PlantProof implements a working browser and Python reference workbench built around four operational safety conditions:
 
 1. **Reads before it writes:** Every database and tool boundary enforces strictly read-only access. Any write or actuation attempt (`update_plc_rung`, `write_opcua_node`, `UPDATE`, `DELETE`, `PRAGMA`, stacked statements) is deterministically blocked and routed to a human-signed MoC proposal queue. A header-level OT kill-switch immediately severs all read access.
 2. **Shows its working:** Every verdict cites exact native 1 Hz historian timestamps, configured PLC rung line numbers, P&ID revisions, turnaround MoC IDs, and ERP order numbers, and exports a Markdown Safety-Case Sign-Off Packet. When edge telemetry contains a `BAD_COMM_GAP` outage (Heat Exchanger `HX-204`), the engine explicitly abstains rather than fabricating a diagnosis.

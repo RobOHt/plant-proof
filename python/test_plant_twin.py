@@ -1,4 +1,4 @@
-"""Comprehensive pytest suite for Judgment Loop Python reference twin & stdio MCP server.
+"""Comprehensive pytest suite for PlantProof Python reference twin & stdio MCP server.
 
 Covers:
   - All 6 normalized SQLite tables & physical single-tenant isolation (PLANT-NORTH vs PLANT-WEST)
@@ -592,7 +592,7 @@ def test_mcp_stdio_initialize_notification_and_tools_list() -> None:
     init_res = responses[0]
     assert init_res["id"] == 1
     assert init_res["result"]["protocolVersion"] == "2024-11-05"
-    assert init_res["result"]["serverInfo"]["name"] == "judgment-loop-plant-mcp"
+    assert init_res["result"]["serverInfo"]["name"] == "plant-proof-mcp"
     assert "PLANT-NORTH" in init_res["result"]["instructions"]
 
     list_res = responses[1]

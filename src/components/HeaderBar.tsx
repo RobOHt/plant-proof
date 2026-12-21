@@ -41,9 +41,9 @@ export function HeaderBar({
       <div className="topbar-inner">
         <div className="topbar-row">
           <div className="brand-group">
-            <span className="brand-mark" aria-hidden="true">JL</span>
+            <span className="brand-mark" aria-hidden="true">PP</span>
             <div>
-              <h1 className="brand-title">JudgmentLoop</h1>
+              <h1 className="brand-title">PlantProof</h1>
               <p className="brand-sub">
                 Read-only cross-system plant investigation, standing alarm audit, and per-site verification
               </p>

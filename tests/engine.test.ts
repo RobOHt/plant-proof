@@ -7,7 +7,7 @@ import { buildShiftHandover } from '../src/engine/handover';
 import { computeDecimatedTrend, runInvestigation } from '../src/engine/investigator';
 import { TenantSqlEngine } from '../src/engine/sqlRuntime';
 
-describe('JudgmentLoop Core Engine & Four Trust Conditions', () => {
+describe('PlantProof Core Engine & Four Safety Conditions', () => {
   let sqlEngine: TenantSqlEngine;
   const samples = buildHistorianSamples();
 
