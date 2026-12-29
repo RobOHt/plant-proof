@@ -4,6 +4,8 @@ Read-only cross-system industrial investigation, standing alarm rationalization,
 
 **Live demo:** <https://roboht.github.io/plant-proof/>
 
+**Newer demo:** [Plantmap](https://roboht.github.io/plantmap/) ([code](https://github.com/RobOHt/plantmap)) works on public industrial data, with recorded Claude runs.
+
 ![PlantProof cross-system investigation workbench](docs/uat/01-investigation-native.png)
 
 ## Why this exists

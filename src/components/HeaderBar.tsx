@@ -51,6 +51,9 @@ export function HeaderBar({
           </div>
 
           <div className="controls-group">
+            <a className="newer-link" href="https://roboht.github.io/plantmap/">
+              Newer demo: Plantmap
+            </a>
             <div className="tenant-switcher" role="group" aria-label="Single-tenant site selector">
               {(['PLANT-NORTH', 'PLANT-WEST'] as SiteId[]).map((id) => (
                 <button
